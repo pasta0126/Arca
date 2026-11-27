@@ -1,7 +1,11 @@
 ARCA - copia de demostracio per a Windows
 =========================================
 
-Dades inventades. Contrasenya: demo
+Dades inventades.
+
+ACCES
+  Usuari:      no en cal (ARCA nomes demana la contrasenya del centre)
+  Contrasenya: demo
 
 1. Descomprimiu la carpeta on vulgueu (millor si l'heu rebuda per USB o carpeta de xarxa, no descarregada).
 2. Obriu Arca.exe. No cal instal-lar res.
