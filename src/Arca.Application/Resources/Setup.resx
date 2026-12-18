@@ -40,4 +40,10 @@
   <data name="Setup.Label.StudentsExplanation" xml:space="preserve">
     <value>Importa els alumnes del fitxer de secretaria. Si encara no el tens, pots fer-ho més endavant des d'Alumnes.</value>
   </data>
+  <data name="Setup.Error.RequiredStepCannotBeSkipped" xml:space="preserve">
+    <value>Aquest pas és obligatori: sense curs actiu i sense imports no es poden assignar taquilles ni cobrar. Completa'l per continuar.</value>
+  </data>
+  <data name="Setup.Error.RequiredStepsPending" xml:space="preserve">
+    <value>Encara falta el curs escolar o els imports del curs. Completa'ls abans de tancar la configuració guiada.</value>
+  </data>
 </root>

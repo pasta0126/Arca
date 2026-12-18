@@ -58,6 +58,7 @@ public sealed class EfInventory : IUnitOfWork
         Identity = new Arca.Infrastructure.Identity.EfCentreIdentityRepository(this);
         HomeCards = new Arca.Infrastructure.Home.EfHomeCardRepository(this);
         SetupSummary = new Arca.Infrastructure.Setup.EfSetupSummaryReader(this);
+        SetupChoices = new Arca.Infrastructure.Setup.EfSetupChoicesRepository(this);
     }
 
     public Arca.Application.Identity.ICentreIdentityRepository Identity { get; }
@@ -66,6 +67,9 @@ public sealed class EfInventory : IUnitOfWork
 
     /// <summary>The facts the guided setup works out its steps from (configuracio-inicial).</summary>
     public Arca.Application.Setup.ISetupSummaryReader SetupSummary { get; }
+
+    /// <summary>The skipped steps and the dismissal of the guided setup (configuracio-inicial).</summary>
+    public Arca.Application.Setup.ISetupChoicesRepository SetupChoices { get; }
 
     public IZoneRepository Zones { get; }
 

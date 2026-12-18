@@ -362,6 +362,24 @@ namespace Arca.Infrastructure.Storage.Migrations
                     b.ToTable("AcademicYears", (string)null);
                 });
 
+            modelBuilder.Entity("Arca.Domain.Setup.SetupChoices", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTimeOffset?>("DismissedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("SkippedSteps")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("SetupChoices", (string)null);
+                });
+
             modelBuilder.Entity("Arca.Domain.Students.Student", b =>
                 {
                     b.Property<Guid>("Id")

@@ -9,16 +9,20 @@ namespace Arca.Application.Setup;
 /// </summary>
 public static class SetupEvaluator
 {
-    public static IReadOnlyList<SetupStepState> Evaluate(SetupFacts facts) => Evaluate(SetupSteps.All, facts);
+    public static IReadOnlyList<SetupStepState> Evaluate(SetupFacts facts, IReadOnlyCollection<SetupStepId>? skipped = null) =>
+        Evaluate(SetupSteps.All, facts, skipped);
 
-    public static IReadOnlyList<SetupStepState> Evaluate(IReadOnlyList<SetupStep> steps, SetupFacts facts)
+    /// <summary>The state of each step. A skip only counts for a pending step: once the data fulfils it, the step is done.</summary>
+    public static IReadOnlyList<SetupStepState> Evaluate(IReadOnlyList<SetupStep> steps, SetupFacts facts, IReadOnlyCollection<SetupStepId>? skipped = null)
     {
+        skipped ??= [];
         var done = steps.ToDictionary(step => step.Id, step => step.IsDone(facts));
         return steps
             .Select(step => new SetupStepState(
                 step,
                 done[step.Id],
-                step.Prerequisites.Where(prerequisite => !done.GetValueOrDefault(prerequisite)).ToList()))
+                step.Prerequisites.Where(prerequisite => !done.GetValueOrDefault(prerequisite)).ToList(),
+                IsSkipped: !done[step.Id] && skipped.Contains(step.Id)))
             .ToList();
     }
 }

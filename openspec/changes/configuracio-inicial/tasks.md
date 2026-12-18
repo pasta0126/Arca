@@ -7,11 +7,11 @@
 
 ## 2. Marcadores y reanudación
 
-- [ ] 2.1 Marcadores de pasos omitidos y de descarte del asistente (D2)
-- [ ] 2.2 Regla de omisión y de descarte con lo obligatorio pendiente rechazado (D3)
-- [ ] 2.3 Servicio de decisión de apertura al arrancar y primer paso pendiente (D4)
-- [ ] 2.4 Olvidar la omisión cuando los datos cumplen el paso
-- [ ] 2.5 Pruebas: retomar tras reiniciar, no reabrir tras descarte, reabrir al aparecer un paso obligatorio nuevo y omisión de un paso opcional
+- [x] 2.1 Marcadores de pasos omitidos y de descarte del asistente (D2)
+- [x] 2.2 Regla de omisión y de descarte con lo obligatorio pendiente rechazado (D3)
+- [x] 2.3 Servicio de decisión de apertura al arrancar y primer paso pendiente (D4)
+- [x] 2.4 Olvidar la omisión cuando los datos cumplen el paso
+- [x] 2.5 Pruebas: retomar tras reiniciar, no reabrir tras descarte, reabrir al aparecer un paso obligatorio nuevo y omisión de un paso opcional
 
 ## 3. Primera ejecución
 
@@ -57,7 +57,7 @@
 
 ## 7. Persistencia y verificación transversal
 
-- [ ] 7.1 Entidad, configuración EF Core y migración de los marcadores, verificando que el modelo no tiene cambios sin migrar
+- [x] 7.1 Entidad, configuración EF Core y migración de los marcadores, verificando que el modelo no tiene cambios sin migrar
 - [ ] 7.2 Prueba de arquitectura: `Domain` y `Application` no referencian EF Core ni el sistema de ficheros
 - [ ] 7.3 Prueba de privacidad: un fallo durante la importación de alumnos en el asistente no deja datos de alumnos en el registro técnico
 - [ ] 7.4 Prueba automática de que todas las claves de recurso nuevas existen en catalán
