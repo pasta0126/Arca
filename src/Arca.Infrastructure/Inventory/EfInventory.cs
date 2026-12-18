@@ -57,11 +57,15 @@ public sealed class EfInventory : IUnitOfWork
         ChargeEvents = new EfChargeEventRepository(this);
         Identity = new Arca.Infrastructure.Identity.EfCentreIdentityRepository(this);
         HomeCards = new Arca.Infrastructure.Home.EfHomeCardRepository(this);
+        SetupSummary = new Arca.Infrastructure.Setup.EfSetupSummaryReader(this);
     }
 
     public Arca.Application.Identity.ICentreIdentityRepository Identity { get; }
 
     public Arca.Application.Home.IHomeCardRepository HomeCards { get; }
+
+    /// <summary>The facts the guided setup works out its steps from (configuracio-inicial).</summary>
+    public Arca.Application.Setup.ISetupSummaryReader SetupSummary { get; }
 
     public IZoneRepository Zones { get; }
 

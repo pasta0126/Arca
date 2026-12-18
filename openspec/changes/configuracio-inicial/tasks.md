@@ -1,9 +1,9 @@
 ## 1. Modelo de pasos
 
-- [ ] 1.1 Definir `SetupStep` con obligatoriedad, requisitos previos y función pura de estado sobre un resumen de datos, y el catálogo ordenado de seis pasos: curso, importes, identidad, zonas, taquillas y alumnos (D1)
-- [ ] 1.2 Consulta única de resumen: curso activo, importes, nombre del centro, zonas, taquillas, alumnos, sin carga perezosa
-- [ ] 1.3 Reglas de dependencia entre pasos (D6)
-- [ ] 1.4 Pruebas de las funciones de estado: cada combinación de datos, curso en cierre sin activo, importes incompletos y taquillas sin zonas
+- [x] 1.1 Definir `SetupStep` con obligatoriedad, requisitos previos y función pura de estado sobre un resumen de datos, y el catálogo ordenado de seis pasos: curso, importes, identidad, zonas, taquillas y alumnos (D1)
+- [x] 1.2 Consulta única de resumen: curso activo, importes, nombre del centro, zonas, taquillas, alumnos, sin carga perezosa
+- [x] 1.3 Reglas de dependencia entre pasos (D6)
+- [x] 1.4 Pruebas de las funciones de estado: cada combinación de datos, curso en cierre sin activo, importes incompletos y taquillas sin zonas
 
 ## 2. Marcadores y reanudación
 
