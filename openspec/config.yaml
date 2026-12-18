@@ -20,7 +20,9 @@ context: |
       Infrastructure, darrere d'interfícies de repositori definides a Application.
     * UI d'escriptori: Avalonia UI, MVVM.
   - BBDD local, un sol PC, sense concurrència.
-  - Instal·lador (principal) i versió portable (per a PCs sense permisos d'administrador).
+  - Windows: Microsoft Store (MSIX, principal) i versió portable (per a PCs sense Store o sense
+    permisos d'administrador); instal·lador propi diferit (`distribucio-store`). Les dades mai dins
+    del paquet: a Windows, `Documents\ARCA` per defecte.
     La ruta de la BBDD ha de ser configurable.
   - Versionat i migracions d'esquema de BBDD entre versions.
 

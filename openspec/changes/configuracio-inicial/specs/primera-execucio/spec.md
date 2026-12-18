@@ -1,6 +1,6 @@
 ## Purpose
 
-Definir qué ocurre al arrancar ARCA por primera vez en un equipo, antes de que exista la base de datos: dónde se guardan los datos y si se empieza de cero o desde una copia de seguridad.
+Definir qué ocurre al arrancar ARCA por primera vez en un equipo, antes de que exista la base de datos: dónde se guardan los datos y si se empieza de cero, desde una copia de seguridad o con datos de demo.
 
 ## ADDED Requirements
 
@@ -9,7 +9,7 @@ El sistema SHALL detectar que no existe una base de datos en la ubicación confi
 
 #### Scenario: Instalación nueva
 - **WHEN** el usuario abre ARCA por primera vez y no existe la base de datos
-- **THEN** ve la pantalla de primera ejecución con las opciones de empezar de cero o restaurar una copia
+- **THEN** ve la pantalla de primera ejecución con las opciones de empezar de cero, restaurar una copia o probar con datos de demo
 
 #### Scenario: Base de datos existente
 - **WHEN** existe la base de datos en la ubicación configurada
@@ -25,6 +25,18 @@ El sistema SHALL mostrar en la primera ejecución la carpeta de datos propuesta,
 #### Scenario: Ubicación propuesta
 - **WHEN** el usuario abre la primera ejecución
 - **THEN** ve la carpeta de datos por defecto del sistema operativo
+
+#### Scenario: Carpeta por defecto en Windows
+- **WHEN** el usuario abre la primera ejecución en Windows con la versión instalada
+- **THEN** la carpeta propuesta es `ARCA` dentro de su carpeta Documentos, y no una carpeta que Windows borre al desinstalar la aplicación
+
+#### Scenario: Base en la ubicación anterior
+- **WHEN** existe una base de datos de ARCA en la carpeta por defecto de versiones anteriores
+- **THEN** el sistema la usa y no muestra la primera ejecución
+
+#### Scenario: Desinstalar conserva los datos
+- **WHEN** el usuario desinstala ARCA y la vuelve a instalar en Windows
+- **THEN** la base de datos sigue en la carpeta de datos y la aplicación arranca con ella
 
 #### Scenario: Elegir otra carpeta
 - **WHEN** el usuario elige otra carpeta con permisos
@@ -67,6 +79,44 @@ El sistema SHALL ofrecer en la primera ejecución restaurar una copia de segurid
 #### Scenario: Copia rechazada
 - **WHEN** la copia no supera la verificación
 - **THEN** el sistema lo indica y permite elegir otra copia o empezar de cero
+
+### Requirement: Probar con datos de demo
+El sistema SHALL ofrecer en la primera ejecución probar ARCA con datos de demo, creando una base aparte con datos ficticios de un centro ficticio, sin pedir contraseña y sin crear ni modificar la base real.
+
+#### Scenario: Entrar en la demo
+- **WHEN** el usuario elige probar con datos de demo
+- **THEN** la aplicación se abre con el centro «Institut de Demostració», dos zonas, 200 alumnos y 190 taquillas, sin pedir contraseña
+
+#### Scenario: Base separada
+- **WHEN** el usuario está en modo demo
+- **THEN** la base de demo está en su propia subcarpeta y no existe ni se modifica ninguna base real
+
+#### Scenario: Aviso permanente
+- **WHEN** el usuario trabaja en modo demo
+- **THEN** ve en todo momento un aviso de que está en modo demo con datos ficticios
+
+#### Scenario: Arrancar otro día
+- **WHEN** el usuario cierra la aplicación en modo demo y la vuelve a abrir
+- **THEN** continúa en modo demo con los cambios que hizo
+
+#### Scenario: Sin envíos en demo
+- **WHEN** el usuario está en modo demo
+- **THEN** no se ofrece el registro de la instalación ni el aviso por correo
+
+### Requirement: Salir de la demo
+El sistema SHALL permitir salir del modo demo en cualquier momento, con confirmación, borrando solo la base de demo y volviendo a la primera ejecución.
+
+#### Scenario: Salir de la demo
+- **WHEN** el usuario elige salir de la demo y lo confirma
+- **THEN** se borra la base de demo y se muestra la primera ejecución para empezar de cero o restaurar
+
+#### Scenario: Volver a la demo
+- **WHEN** el usuario vuelve a elegir la demo después de salir
+- **THEN** se crea una base de demo nueva con los datos iniciales
+
+#### Scenario: Cancelar la salida
+- **WHEN** el usuario cancela la confirmación
+- **THEN** sigue en modo demo sin cambios
 
 ### Requirement: Registro opcional de la instalación
 El sistema SHALL ofrecer en la primera ejecución el paso de registro opcional de `registre-i-actualitzacions`, con todas sus casillas desactivadas por defecto, y SHALL permitir continuar sin activar nada y sin conexión.

@@ -20,7 +20,7 @@ Un instalador sin firmar muestra el aviso fuerte de SmartScreen. Firmar lo aten�
 
 1. **v1: no firmar**, documentar el aviso y cómo autorizar.
 2. **Primer centro piloto:** elegir entre **Certum** (≈ 50 $/año, sin cambios en el proceso) y **SignPath** (0 €, pero exige CI en GitHub Actions, que es gratuita en repositorios públicos y obliga a revisar la decisión de «sin CI remota»; y el editor se llamará «SignPath Foundation»).
-3. **Microsoft Store** como canal adicional solo si los conserjes confirman que la tienen habilitada (pregunta añadida a `docs/roadmap.md`).
+3. **Microsoft Store** como vía principal en Windows, **decidido (2026-12-18)** en `distribucio-store`, con la versión portable como alternativa para los equipos con la Store bloqueada.
 
 Coste esperado: **0 a 50 $ al año**, frente a 150–400 $ de un certificado tradicional.
 

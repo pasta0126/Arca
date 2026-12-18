@@ -34,8 +34,8 @@ La aplicación no abre el enlace de la respuesta sin comprobarlo: `https` y un d
 ### D6. Comparación de versiones
 Versionado semántico (mayor.menor.parche, con prefijos y etiquetas previas ignoradas para el aviso). Se avisa cuando la última es estrictamente posterior. El aviso se muestra una vez por versión; una crítica permanece hasta actualizar. Ninguna versión bloquea el uso.
 
-### D7. Actualizar es sustituir el ejecutable
-No hay mecanismo de instalación en la aplicación. Las versiones portables se actualizan sustituyendo la carpeta de programa sin tocar los datos, y las instaladas ejecutando el instalador nuevo sobre el anterior. La base de datos se migra al siguiente arranque con el migrador de `arquitectura-base` (copia previa verificada, rechazo de esquemas más nuevos). El aviso ofrece hacer una copia de seguridad antes con el asistente de `copies-de-seguretat`.
+### D7. Actualizar es sustituir el ejecutable (canal portable)
+No hay mecanismo de instalación en la aplicación; en el canal Store instala la Store (D12, D13). Las versiones portables se actualizan sustituyendo la carpeta de programa sin tocar los datos, y las instaladas ejecutando el instalador nuevo sobre el anterior. La base de datos se migra al siguiente arranque con el migrador de `arquitectura-base` (copia previa verificada, rechazo de esquemas más nuevos). El aviso ofrece hacer una copia de seguridad antes con el asistente de `copies-de-seguretat`.
 
 ### D8. Correo gestionado por el servidor
 El cliente solo envía el correo cuando el usuario lo ha escrito y ha marcado la casilla separada. El servidor confirma la dirección (doble confirmación) antes de suscribirla, envía un correo por versión y pone un enlace de baja en cada uno. Así nadie puede recibir correos por haber escrito otra dirección. *Alternativa descartada*: enviar avisos por correo a todos los registrados; exigiría recoger correos por defecto y no es proporcionado.
@@ -49,6 +49,20 @@ El documento `docs/registro-de-instalaciones.md` define la API mínima, los dato
 ### D11. Feedback
 Resultado estructurado en activar, desactivar, borrar y comprobar; protección contra doble ejecución; mensajes comprensibles y sin bloquear la interfaz, según los principios de UX transversal.
 
+### D12. Dos canales de actualización (añadido 2026-12-18)
+Una interfaz `IUpdateChannel` en Application con dos adaptadores, elegidos por el canal de la compilación que fija `distribucio-store`:
+1. **Store**: usa la API de la Store de Windows (`StoreContext`: consultar actualizaciones del paquete y pedir su instalación). Solo se compila en el destino Windows de la Store.
+2. **Portable / Linux / macOS**: la respuesta firmada de D4 con el enlace oficial de D5.
+
+Las normas de la Store prohíben que una aplicación de la Store se actualice o invite a descargarse por otra vía, así que en el canal Store no se muestra ningún enlace de descarga externo ni se consulta el servidor de avisos. El registro opcional (D2) sigue igual en los dos canales. *Alternativa descartada*: un solo canal con el servidor propio también en la Store; incumpliría las normas y duplicaría lo que la Store ya hace gratis.
+
+### D13. Aviso y botón en el canal Store (añadido 2026-12-18)
+1. La consulta a la Store se hace al arrancar (a lo sumo una vez cada 24 horas) y con «Comprovar ara». Está **activa por defecto**: no envía nada al servidor de ARCA, solo pregunta a la Store desde la que se instaló, que ya lo hace por su cuenta. La casilla de avisos de versión del canal portable no se muestra en este canal.
+2. Si hay versión nueva, el aviso «Hi ha una versió nova» ofrece «Fer una còpia de seguretat» y «Actualitzar». «Actualitzar» pide a la Store la descarga e instalación con su propio diálogo y su progreso; al terminar, la aplicación indica que se cerrará para aplicar la versión nueva.
+3. **Límite conocido**: Windows puede tener activadas las actualizaciones automáticas de la Store y una aplicación no puede impedirlas. Si la Store actualiza sola, al siguiente arranque se aplican las migraciones con la copia previa verificada de `arquitectura-base`, igual que al pulsar «Actualitzar». El aviso de la aplicación es lo que se garantiza; la instalación automática depende de la configuración del equipo.
+4. Sin conexión, Store no disponible o error de la Store: sin aviso y, a petición, mensaje comprensible. Nunca bloquea.
+*Alternativa descartada*: dejar la actualización solo a la Store sin aviso en la aplicación; el usuario quiere que ARCA indique que hay versión nueva y que el conserje decida cuándo.
+
 ## Risks / Trade-offs
 
 - **Pocas personas activarán el registro** → se asume: el objetivo es visibilidad voluntaria, no censo. Las cifras serán orientativas.
@@ -57,6 +71,7 @@ Resultado estructurado en activar, desactivar, borrar y comprobar; protección c
 - **Cualquiera puede enviar registros falsos al servidor** → límites de frecuencia y tratar los datos como indicativos. No hay decisiones automáticas basadas en ellos.
 - **Un servidor caído o comprometido** → la aplicación no depende de él; la firma y la lista de dominios evitan enlaces falsos.
 - **Correos a terceros por error al escribir una dirección** → doble confirmación en el servidor.
+- **La Store actualiza sola sin que el conserje lo decida** → no se puede impedir desde la aplicación; las migraciones llevan copia previa verificada y el aviso sigue indicando las versiones nuevas cuando la instalación no es automática.
 - **Quien compile su propia versión puede quitar el registro** → es lícito con licencia libre; el registro solo informa de las compilaciones oficiales.
 
 ## Migration Plan

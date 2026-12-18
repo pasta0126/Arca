@@ -1,8 +1,46 @@
 ## Purpose
 
-Avisar de forma no bloqueante de que existe una versión nueva de ARCA, con un enlace a la página oficial de descarga, sin descargar ni instalar nada en remoto y conservando siempre los datos del centro.
+Avisar de forma no bloqueante de que existe una versión nueva de ARCA, con un enlace a la página oficial de descarga en la versión portable o con la actualización de la Microsoft Store en la versión de la Store, sin ejecutar nada recibido de un servidor y conservando siempre los datos del centro.
 
 ## ADDED Requirements
+
+### Requirement: Canal de actualización según la distribución
+El sistema SHALL comprobar las versiones nuevas por el canal de la compilación: la Microsoft Store en la versión de la Store, y la información firmada del servidor oficial en la versión portable, en Linux y en macOS.
+
+#### Scenario: Versión de la Store
+- **WHEN** ARCA se instaló desde la Microsoft Store
+- **THEN** las versiones nuevas se consultan a la Store y no se hace ninguna petición al servidor de avisos
+
+#### Scenario: Versión portable
+- **WHEN** ARCA es la versión portable
+- **THEN** las versiones nuevas se consultan con la información firmada del servidor oficial según las casillas de avisos
+
+### Requirement: Actualización desde la Store
+El sistema SHALL, en la versión de la Store, comprobar al arrancar (a lo sumo una vez cada 24 horas) y a petición si la Store tiene una versión nueva, SHALL mostrar entonces un aviso no bloqueante «Hi ha una versió nova» con las acciones de hacer una copia de seguridad y de actualizar, y SHALL pedir a la Store la descarga e instalación solo cuando el usuario pulse «Actualitzar».
+
+#### Scenario: Hay versión nueva en la Store
+- **WHEN** la Store tiene una versión posterior a la instalada
+- **THEN** se muestra el aviso con «Fer una còpia de seguretat» y «Actualitzar» y se puede seguir trabajando
+
+#### Scenario: Pulsar actualizar
+- **WHEN** el usuario pulsa «Actualitzar»
+- **THEN** la Store descarga e instala la versión nueva mostrando el progreso, y al terminar la aplicación indica que se cerrará para aplicarla
+
+#### Scenario: Sin enlaces externos
+- **WHEN** se muestra el aviso en la versión de la Store
+- **THEN** no incluye ningún enlace de descarga fuera de la Store
+
+#### Scenario: Store no disponible
+- **WHEN** no hay conexión o la Store no responde
+- **THEN** no se muestra ningún aviso y, si el usuario comprobó a petición, se le explica con un mensaje claro
+
+#### Scenario: La Store actualizó sola
+- **WHEN** Windows instala la versión nueva automáticamente y el usuario abre ARCA
+- **THEN** los datos siguen intactos y las migraciones se aplican tras la copia previa verificada
+
+#### Scenario: Error al instalar
+- **WHEN** la Store no puede completar la instalación
+- **THEN** el sistema lo indica con un mensaje comprensible, la versión instalada sigue funcionando y se puede reintentar
 
 ### Requirement: Información de versión firmada
 El sistema SHALL aceptar la información de la última versión (número de versión, fecha, enlace de descarga, notas y si es crítica) solo si su firma Ed25519 es válida con la clave pública incluida en la aplicación, y SHALL ignorar cualquier otra sin efecto alguno.
@@ -42,7 +80,7 @@ El sistema SHALL mantener visible, sin bloquear el uso, el aviso de una versión
 - **THEN** el aviso permanece visible con su explicación y no impide trabajar
 
 ### Requirement: Sin descarga ni instalación automática
-El sistema SHALL no descargar, instalar ni ejecutar nada recibido de un servidor, y SHALL limitarse a abrir en el navegador del sistema el enlace de descarga cuando el usuario lo pida.
+El sistema SHALL, en la versión portable, no descargar, instalar ni ejecutar nada recibido de un servidor, y SHALL limitarse a abrir en el navegador del sistema el enlace de descarga cuando el usuario lo pida.
 
 #### Scenario: Abrir la descarga
 - **WHEN** el usuario pulsa el enlace del aviso
@@ -64,7 +102,7 @@ El sistema SHALL abrir únicamente enlaces `https` cuyo dominio esté en la list
 - **THEN** no se ofrece abrirlo y el aviso indica que la información no es válida
 
 ### Requirement: Actualizar conserva los datos
-El sistema SHALL permitir actualizar sustituyendo el ejecutable o la carpeta de la aplicación por los de la versión nueva, conservando la base de datos y los ajustes, y aplicando al siguiente arranque las migraciones pendientes con la copia previa verificada.
+El sistema SHALL permitir actualizar sustituyendo el ejecutable o la carpeta de la aplicación por los de la versión nueva en la versión portable, o con la Store en la versión de la Store, conservando la base de datos y los ajustes, y aplicando al siguiente arranque las migraciones pendientes con la copia previa verificada.
 
 #### Scenario: Sustituir el ejecutable
 - **WHEN** el usuario sustituye la aplicación por la versión nueva y la abre

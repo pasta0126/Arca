@@ -5,18 +5,18 @@ Guiar la puesta en marcha de ARCA, y el arranque de cada curso nuevo, con una li
 ## ADDED Requirements
 
 ### Requirement: Pasos del asistente
-El sistema SHALL presentar la configuración como una lista guiada de pasos en este orden: curso escolar, importes del curso, zonas, taquillas y alumnos, cada uno con su explicación y el estado en que está.
+El sistema SHALL presentar la configuración como una lista guiada de pasos en este orden: curso escolar, importes del curso, identidad del centro, zonas, taquillas y alumnos, cada uno con su explicación y el estado en que está.
 
 #### Scenario: Lista de pasos
 - **WHEN** el usuario abre el asistente
-- **THEN** ve los cinco pasos en orden con su estado y una breve explicación de para qué sirve cada uno
+- **THEN** ve los seis pasos en orden con su estado y una breve explicación de para qué sirve cada uno
 
 ### Requirement: Estado de los pasos derivado de los datos
 El sistema SHALL deducir el estado de cada paso de los datos existentes y SHALL guardar únicamente las omisiones y el descarte del asistente.
 
 #### Scenario: Estados derivados
 - **WHEN** hay un curso activo con importes, dos zonas y ninguna taquilla
-- **THEN** los pasos de curso, importes y zonas figuran como hechos y los de taquillas y alumnos como pendientes
+- **THEN** los pasos de curso, importes y zonas figuran como hechos y los de identidad, taquillas y alumnos como pendientes
 
 #### Scenario: Cambio fuera del asistente
 - **WHEN** el usuario crea una zona desde su pantalla habitual
@@ -85,6 +85,21 @@ El sistema SHALL permitir en el paso de importes definir la cuota, la fianza y l
 - **WHEN** no hay curso activo
 - **THEN** el paso de importes indica que primero hay que completar el de curso escolar
 
+### Requirement: Paso de identidad del centro
+El sistema SHALL permitir en el paso de identidad definir el nombre, el logo y el color de acento del centro con las reglas de `identitat-i-tema`, SHALL considerarlo hecho cuando el centro tiene nombre y SHALL permitir omitirlo.
+
+#### Scenario: Definir la identidad
+- **WHEN** el usuario escribe el nombre "Institut Exemple" y elige un color
+- **THEN** la cabecera muestra el nombre y el color, y el paso figura como hecho
+
+#### Scenario: Logo no admitido
+- **WHEN** el usuario elige un logo de más de 1 MB
+- **THEN** el sistema lo rechaza con el mismo error que la pantalla de identidad de Ajustes
+
+#### Scenario: Omitir la identidad
+- **WHEN** el usuario omite el paso
+- **THEN** la cabecera muestra el nombre de la aplicación y el paso se puede completar después desde el asistente o Ajustes
+
 ### Requirement: Pasos de zonas y taquillas
 El sistema SHALL permitir en el paso de zonas crear las zonas, y en el de taquillas dar de alta taquillas por rangos o una a una, y SHALL requerir al menos una zona para el paso de taquillas.
 
@@ -127,7 +142,7 @@ El sistema SHALL permitir abrir la configuración guiada en cualquier momento de
 
 #### Scenario: Volver a abrir
 - **WHEN** el usuario abre la configuración guiada desde ajustes
-- **THEN** ve el estado actual de los cinco pasos y puede abrir cualquiera
+- **THEN** ve el estado actual de los seis pasos y puede abrir cualquiera
 
 #### Scenario: Volver a abrir un paso omitido
 - **WHEN** el usuario abre un paso omitido
@@ -137,8 +152,8 @@ El sistema SHALL permitir abrir la configuración guiada en cualquier momento de
 El sistema SHALL permitir avanzar, retroceder y saltar entre pasos, mostrar el progreso como recuento de pasos hechos sobre el total y sugerir siempre el siguiente paso.
 
 #### Scenario: Progreso
-- **WHEN** hay tres pasos hechos de cinco
-- **THEN** el asistente muestra "3 de 5" y sugiere el siguiente pendiente
+- **WHEN** hay tres pasos hechos de seis
+- **THEN** el asistente muestra "3 de 6" y sugiere el siguiente pendiente
 
 #### Scenario: Terminado
 - **WHEN** todos los pasos están hechos

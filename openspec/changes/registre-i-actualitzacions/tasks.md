@@ -21,12 +21,21 @@
 - [ ] 3.4 Comprobación independiente del registro (solo versión y sistema) y acción "Comprobar ahora"
 - [ ] 3.5 Pruebas: firma válida, alterada y ausente, enlace de otro dominio o sin `https`, versiones iguales, anteriores y posteriores, aviso descartado, crítica, y funcionamiento sin conexión durante meses
 
+## 3b. Canal de la Store (D12, D13)
+
+- [ ] 3b.1 Interfaz `IUpdateChannel` en Application y adaptador del canal portable sobre los grupos 2 y 3
+- [ ] 3b.2 Adaptador de la Store con `StoreContext` (consultar e instalar actualizaciones del paquete), compilado solo en el destino Windows de la Store
+- [ ] 3b.3 Selección del canal según la compilación (`distribucio-store`) y ninguna petición al servidor de avisos ni enlace externo en el canal Store
+- [ ] 3b.4 Aviso «Hi ha una versió nova» con «Fer una còpia de seguretat» y «Actualitzar», progreso y cierre para aplicar
+- [ ] 3b.5 Pruebas con un adaptador falso: hay versión, no hay, sin conexión, Store no disponible, error al instalar, doble clic y, en el canal Store, cero peticiones al servidor de avisos
+- [ ] 3b.6 Prueba manual en un Windows real con un paquete publicado como vuelo privado (*package flight*) de la Store
+
 ## 4. Actualización
 
 - [ ] 4.1 Oferta de copia de seguridad en el aviso, enlazando con el asistente de `copies-de-seguretat` (D7)
 - [ ] 4.2 Prueba de extremo a extremo: base de datos con datos, sustitución del ejecutable por uno con migraciones nuevas, copia previa, migración e integridad de los datos
 - [ ] 4.3 Prueba de que una versión antigua se niega a abrir una base de datos más nueva
-- [ ] 4.4 Documentar en la guía de usuario cómo actualizar la versión portable y la instalada
+- [ ] 4.4 Documentar en la guía de usuario cómo actualizar la versión portable y la de la Store
 
 ## 5. Pantallas y enganches
 

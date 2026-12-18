@@ -12,12 +12,12 @@ Restricciones: conserjes no técnicos, sin obligación de tener todos los datos 
 - Ningún paso puede dejar datos a medias.
 
 **Non-Goals:**
-- Reglas de negocio propias, identidad del centro, selección de idioma y pantallas.
+- Reglas de negocio propias, reglas de la identidad del centro, selección de idioma y pantallas.
 
 ## Decisions
 
 ### D1. Pasos como definiciones declarativas
-`SetupStep`: identificador, clave de recurso del título y de la explicación, obligatoriedad, pasos previos requeridos, y una función de estado que recibe un resumen de datos y devuelve hecho o pendiente. La lista es un catálogo registrado en el arranque, en el orden curso, importes, zonas, taquillas y alumnos. Añadir un paso es declararlo, no cambiar el asistente. *Alternativa descartada*: un flujo lineal con código por pantalla; impediría saltar y reabrir pasos y duplicaría la lógica de estado.
+`SetupStep`: identificador, clave de recurso del título y de la explicación, obligatoriedad, pasos previos requeridos, y una función de estado que recibe un resumen de datos y devuelve hecho o pendiente. La lista es un catálogo registrado en el arranque, en el orden curso, importes, identidad, zonas, taquillas y alumnos. Añadir un paso es declararlo, no cambiar el asistente. *Alternativa descartada*: un flujo lineal con código por pantalla; impediría saltar y reabrir pasos y duplicaría la lógica de estado.
 
 ### D2. Estado derivado y marcadores mínimos
 El estado sale de una única consulta de resumen (¿hay curso activo? ¿tiene importes? ¿cuántas zonas, taquillas y alumnos?), evaluada por funciones puras. Solo se guardan dos marcadores en la base de datos: los pasos omitidos y el descarte del asistente. Consecuencias: cambios hechos fuera del asistente se reflejan solos y restaurar una copia o abrir una base existente no deja el asistente desfasado. Un paso omitido pasa a hecho cuando los datos lo cumplen y su omisión se olvida.
@@ -43,17 +43,34 @@ Los pasos de curso e importes no distinguen entre la primera instalación y el a
 ### D9. Feedback
 Resultado con recuentos, explicación del bloqueo de cada paso, confirmaciones heredadas de los casos de uso, estado vacío guiado y protección contra doble ejecución, según los principios de UX transversal.
 
+### D10. Paso de identidad del centro (añadido 2026-12-18)
+Entre importes y zonas, opcional: nombre, logo y color de acento con el caso de uso de `identitat-i-tema` (`SaveCentreIdentity`). Hecho cuando el centro tiene nombre. Es lo que un conserje entiende por «los datos del centro» y lo primero que ve en la cabecera. *Alternativa descartada*: dejarlo solo en Ajustes, como estaba; el usuario pidió que el asistente pida los datos del centro.
+
+### D11. Modo demo (añadido 2026-12-18)
+1. La primera ejecución ofrece una tercera opción, «Provar amb dades de demo».
+2. Se crea una base **aparte** (`arca-demo.db` y su fichero de claves, en una subcarpeta `demo` de la carpeta de datos), nunca la base real. El ajuste local guarda que la sesión es de demo.
+3. Los datos salen del generador del perfil `montu` (dos zonas, 200 alumnos en grupos fijos, 190 taquillas, cargos y pagos), con **identidad ficticia** «Institut de Demostració» y el color `#A9C4D3`. El generador pasa a Infrastructure para distribuirse con la aplicación; `tools/Arca.DemoData` queda como envoltorio de línea de órdenes y conserva su perfil para otros usos.
+4. La demo **no pide contraseña**: su llave sale de una contraseña fija y pública escrita en el código, lo que es aceptable porque solo hay datos inventados y no contradice «ningún secreto en el código»: no protege nada. El aviso permanente «MODE DEMO» lo explica.
+5. «Sortir de la demo» (cabecera y Ajustes) borra la base de demo y vuelve a la primera ejecución. Volver a entrar la regenera desde cero.
+6. En modo demo no se ofrecen el registro ni los avisos por correo, y la copia de seguridad avisa de que copia datos de demo.
+*Alternativas descartadas*: (a) cargar la demo en la base real, porque mezclaría datos ficticios con los del centro y obligaría a borrarlos a mano; (b) pedir una contraseña mostrada en pantalla, porque es fricción sin protección real; (c) mantener «Ins. Monturiol», porque en una tienda pública parecería que un centro real respalda la aplicación (decisión del usuario).
+
+### D12. Carpeta de datos por defecto (añadido 2026-12-18)
+En Windows la carpeta propuesta pasa de `LocalApplicationData\ARCA` a `Documents\ARCA` (carpeta conocida `Documents` del usuario). En un paquete MSIX las escrituras en `LocalApplicationData` se redirigen a la carpeta privada del paquete, que Windows borra al desinstalar: la base del centro se perdería. `Documents` no se virtualiza y la carpeta es visible para el conserje. macOS y Linux no cambian. La versión portable sigue usando la carpeta del programa. Si existe una base en la ubicación anterior, se sigue usando y no se trata como primera ejecución. *Alternativa descartada*: pedir siempre la carpeta; añade una decisión técnica al conserje y la propuesta ya se muestra y se puede cambiar.
+
 ## Risks / Trade-offs
 
 - **Un conserje omite pasos opcionales y no los encuentra después** → reapertura desde ajustes con el estado de cada paso y enlaces desde las pantallas vacías (que ya guían).
 - **Los marcadores de omisión se restauran con una copia antigua** → efecto inocuo, porque el estado real sale de los datos y una omisión solo afecta a cómo se muestra un paso pendiente.
 - **Crear una base nueva por error sobre una ruta equivocada** → la primera ejecución muestra la carpeta, pregunta si ya existe una base en ella y explica la consecuencia antes de crear.
 - **El asistente ofrece crear un curso cuando el usuario solo quería consultar** → se puede cerrar sin descartar y la aplicación sigue en modo de consulta.
+- **Alguien confunde la demo con su base real** → base y carpeta separadas, aviso permanente «MODE DEMO», centro ficticio y salida explícita que solo borra la base de demo.
+- **Una copia de la demo se restaura como si fuera real** → la copia lleva el centro ficticio a la vista en la vista previa de la restauración.
 - **Orden fijo poco flexible** → cualquier paso se puede abrir en cualquier orden y solo se avisa de las dependencias.
 
 ## Migration Plan
 
-Una migración de EF Core añade la tabla de marcadores (pasos omitidos y descarte). Las instalaciones existentes no tienen omisiones ni descarte, y el asistente calcula sobre sus datos: con lo obligatorio hecho no se abre solo.
+Una migración de EF Core añade la tabla de marcadores (pasos omitidos y descarte). Las instalaciones existentes no tienen omisiones ni descarte, y el asistente calcula sobre sus datos: con lo obligatorio hecho no se abre solo. Las bases existentes en `LocalApplicationData\ARCA` (Windows) se siguen encontrando (D12); no se mueven solas.
 
 ## Open Questions
 

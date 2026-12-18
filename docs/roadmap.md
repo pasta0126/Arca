@@ -24,6 +24,7 @@ Estado: **redactado** (specs listas para revisar), **pendiente** (sin redactar) 
 | 17 | `ui-llistats-i-detall` | Patrón común de lista y detalle, ficha del alumno en una columna, sección Cobros retirada, mapa dentro de Taquillas e Inicio mínimo | implementado y archivado (`2026-09-30-ui-llistats-i-detall`) |
 | 18 | `filtres-i-targetes` | Inicio como panel de tarjetas: filtros guardados y personalizables con recuento, tarjetas de serie, crear desde una pantalla filtrada o desde Inicio | implementado |
 | 19 | `icona-d-aplicacio` | Icono sencillo y provisional de la aplicación, sustituible con un fichero y un script | implementado y archivado (`2026-09-30-icona-d-aplicacio`) |
+| 21 | `distribucio-store` | Paquete MSIX para la Microsoft Store (vía principal en Windows) con la portable como alternativa, canal de la compilación, datos fuera del paquete y ficha. Con él se actualizan `configuracio-inicial` (demo, identidad, `Documents\ARCA`) y `registre-i-actualitzacions` (canal Store con «Actualitzar») | redactado (2026-12-18) |
 | 20 | `versio-visible` | Número de versión `x.y.z` en pequeño junto al título y en Ajustes | implementado y archivado (`2026-09-30-versio-visible`) |
 
 ## Fuera de este repositorio
@@ -51,7 +52,7 @@ Fase de especificación cerrada: 16 cambios redactados y validados (`openspec va
 - Política de conservación de datos de cursos cerrados (cuántos cursos, si se automatiza). Hasta entonces es manual y por curso (`cursos-i-historial`).
 - Informes adicionales y sus columnas (`informes-csv` solo incluye seis; el catálogo es ampliable).
 - Si echan en falta un recordatorio o la fecha de la última copia (`copies-de-seguretat` no los tiene).
-- ¿Los ordenadores del centro tienen habilitada la **Microsoft Store** y permiten instalar sin permisos de administrador? Decide si vale la pena ofrecer ARCA también como paquete MSIX de la Store, que Microsoft firma gratis y no muestra aviso de SmartScreen (`docs/firma-de-codigo.md`).
+- ¿Los ordenadores del centro tienen habilitada la **Microsoft Store**? **Decidido (2026-12-18)**: ARCA se distribuye por la Store y como portable (`distribucio-store`); la respuesta decide qué versión se instala en cada centro.
 
 ## Pendiente de recibir
 - Decidir dónde se aloja el servidor de registro y desde qué dominio se envían los correos.
