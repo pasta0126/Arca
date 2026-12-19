@@ -5,7 +5,7 @@ Una instalación nueva no sirve de nada hasta tener un curso, unos importes, una
 ## What Changes
 
 - Primera ejecución sin base de datos: elegir empezar de cero, restaurar una copia de seguridad de otro equipo o **probar con datos de demo**, y ver o cambiar la carpeta de datos antes de crear nada.
-- **Carpeta de datos que sobrevive a desinstalar**: en Windows la propuesta es `Documents\ARCA`, fuera de cualquier carpeta que el sistema borre al desinstalar un paquete de la Microsoft Store (`distribucio-store`).
+- **Carpeta de datos que sobrevive a desinstalar**: en Windows la propuesta es `%USERPROFILE%\ARCA`, fuera de cualquier carpeta que el sistema borre al desinstalar un paquete de la Microsoft Store (`distribucio-store`).
 - **Modo demo**: una base aparte con datos ficticios (los del perfil `montu`: dos zonas, 200 alumnos y 190 taquillas, con un centro ficticio), aviso permanente de modo demo y salida que devuelve a la primera ejecución sin tocar ninguna base real.
 - Asistente de configuración guiada con estos pasos: curso escolar, importes del curso, **identidad del centro**, zonas, taquillas y alumnos.
 - Obligatorios solo el curso activo y los importes; el resto es opcional y se puede hacer después.

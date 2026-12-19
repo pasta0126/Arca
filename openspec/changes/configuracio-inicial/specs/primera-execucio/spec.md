@@ -28,7 +28,7 @@ El sistema SHALL mostrar en la primera ejecución la carpeta de datos propuesta,
 
 #### Scenario: Carpeta por defecto en Windows
 - **WHEN** el usuario abre la primera ejecución en Windows con la versión instalada
-- **THEN** la carpeta propuesta es `ARCA` dentro de su carpeta Documentos, y no una carpeta que Windows borre al desinstalar la aplicación
+- **THEN** la carpeta propuesta es `ARCA` dentro de su carpeta personal, y no una carpeta que Windows borre al desinstalar la aplicación ni una que OneDrive respalde de serie
 
 #### Scenario: Base en la ubicación anterior
 - **WHEN** existe una base de datos de ARCA en la carpeta por defecto de versiones anteriores

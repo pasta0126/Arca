@@ -17,7 +17,7 @@
 
 - [ ] 3.1 Detección de ausencia de base de datos en la ruta configurada, distinguiéndola de un fichero ilegible (D5)
 - [ ] 3.2 Elección de carpeta con comprobación de escritura y detección de una base existente en ella
-- [ ] 3.2b Carpeta por defecto en Windows `Documents\ARCA` y búsqueda de una base en la ubicación anterior `LocalApplicationData\ARCA` (D12)
+- [ ] 3.2b Carpeta por defecto en Windows `%USERPROFILE%\ARCA` y búsqueda de una base en la ubicación anterior `LocalApplicationData\ARCA` (D12)
 - [ ] 3.3 Empezar de cero: crear la contraseña del centro y confirmar la clave de recuperación (`acces-i-xifrat`) y después crear la base con el migrador, sin dejar ficheros a medias ante un fallo
 - [ ] 3.4 Restaurar una copia desde la primera ejecución con el asistente de `copies-de-seguretat`, pidiendo la contraseña de la copia
 - [ ] 3.5 Paso de registro opcional en la primera ejecución, con las casillas de `registre-i-actualitzacions` desactivadas por defecto
