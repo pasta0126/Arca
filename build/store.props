@@ -1,0 +1,10 @@
+<Project>
+  <!-- Identity of the package in the Microsoft Store, assigned by Partner Center (distribucio-store, D5). Not secret. -->
+  <PropertyGroup>
+    <StoreIdentityName>Pasta0126.ARCA-AdministracideRecursosClausiArmarie</StoreIdentityName>
+    <StorePublisher>CN=5248B798-EE21-477E-A15F-06EDA2F17F26</StorePublisher>
+    <StorePublisherDisplayName>Pasta0126</StorePublisherDisplayName>
+    <StoreDisplayName>ARCA - Administració de Recursos, Claus i Armariets</StoreDisplayName>
+    <StoreProductId>9NC6W245NW03</StoreProductId>
+  </PropertyGroup>
+</Project>

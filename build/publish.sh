@@ -6,7 +6,8 @@
 #   build/publish.sh win-x64      (can be generated from macOS)
 #   build/publish.sh osx-arm64
 #   build/publish.sh linux-x64
-# Output: artifacts/<runtime>/
+#   build/publish.sh win-x64 Store   (the build of the Microsoft Store, see build/package-store.sh)
+# Output: artifacts/<runtime>/, or artifacts/<runtime>-store/ for the Store channel
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -16,8 +17,11 @@ export DOTNET_CLI_TELEMETRY_OPTOUT=1
 export TESTINGPLATFORM_TELEMETRY_OPTOUT=1
 export AVALONIA_TELEMETRY_OPTOUT=1
 
-rid="${1:?usage: build/publish.sh <runtime-identifier>}"
+rid="${1:?usage: build/publish.sh <runtime-identifier> [Portable|Store]}"
+channel="${2:-Portable}"
+out="artifacts/$rid"
+[[ "$channel" == Store ]] && out="$out-store"
 dotnet publish src/Arca.Desktop/Arca.Desktop.csproj \
   -c Release -r "$rid" --self-contained true \
-  -p:PublishSingleFile=false -o "artifacts/$rid"
-echo "OK: artifacts/$rid"
+  -p:PublishSingleFile=false -p:ArcaChannel="$channel" -o "$out"
+echo "OK: $out"

@@ -16,8 +16,10 @@ public enum PlatformKind
 /// <param name="LocalAppData">Windows local application data (null elsewhere).</param>
 /// <param name="XdgDataHome">Linux XDG_DATA_HOME when set.</param>
 /// <param name="ExecutableFolder">Folder of the running program, where the portable marker is looked for.</param>
+/// <param name="Channel">How this build is distributed.</param>
 public sealed record PlatformContext(
-    PlatformKind Platform, string HomeFolder, string? LocalAppData, string? XdgDataHome, string ExecutableFolder)
+    PlatformKind Platform, string HomeFolder, string? LocalAppData, string? XdgDataHome, string ExecutableFolder,
+    DistributionChannel Channel = DistributionChannel.Portable)
 {
     public static PlatformContext Current()
     {
@@ -29,6 +31,7 @@ public sealed record PlatformContext(
             Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             Environment.GetEnvironmentVariable("XDG_DATA_HOME"),
-            AppContext.BaseDirectory);
+            AppContext.BaseDirectory,
+            DistributionChannels.Current);
     }
 }

@@ -38,4 +38,9 @@ render() { # render <size> <out>
 for size in "${sizes[@]}"; do
   render "$size" "$folder/arca-$size.png"
 done
+# The logos of the Microsoft Store package (distribucio-store): file names without qualifiers, so no resources.pri is needed.
+mkdir -p "$folder/store"
+render 44 "$folder/store/Square44x44Logo.png"
+render 50 "$folder/store/StoreLogo.png"
+render 150 "$folder/store/Square150x150Logo.png"
 dotnet run build/MakeIcons.cs

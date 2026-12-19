@@ -32,6 +32,46 @@ public sealed class LocationTests
     }
 
     [Fact]
+    [Trait("spec", "distribucio-store: Los datos sobreviven a desinstalar (Ninguna ruta dentro del paquete)")]
+    public void The_store_build_keeps_the_data_out_of_the_folder_windows_deletes_with_the_package()
+    {
+        using var exe = new TempDirectory();
+        var c = Context(PlatformKind.Windows, exe.Path) with { Channel = DistributionChannel.Store };
+
+        var locations = DataLocations.Resolve(c);
+
+        Assert.Equal(Path.Combine(c.HomeFolder, "ARCA"), locations.DataFolder);
+        Assert.All(
+            [locations.DataFolder, locations.DefaultDatabasePath, locations.SettingsFile],
+            p => Assert.False(p.StartsWith(c.LocalAppData!, StringComparison.OrdinalIgnoreCase), p));
+        Assert.Equal(Path.Combine(c.LocalAppData!, "ARCA", "logs"), locations.LogFolder);
+    }
+
+    [Fact]
+    [Trait("spec", "distribucio-store: Canal de la compilación (Compilación de la Store)")]
+    public void The_store_build_ignores_the_portable_marker()
+    {
+        using var exe = new TempDirectory();
+        File.WriteAllText(exe.File(DataLocations.PortableMarker), string.Empty);
+        var c = Context(PlatformKind.Windows, exe.Path) with { Channel = DistributionChannel.Store };
+
+        var locations = DataLocations.Resolve(c);
+
+        Assert.False(locations.IsPortable);
+        Assert.Equal(Path.Combine(c.HomeFolder, "ARCA"), locations.DataFolder);
+    }
+
+    [Fact]
+    [Trait("spec", "distribucio-store: Canal de la compilación (Compilación portable)")]
+    public void A_build_without_a_channel_is_portable_and_an_unknown_channel_is_rejected()
+    {
+        Assert.Equal(DistributionChannel.Portable, DistributionChannels.Current);
+        Assert.Equal(DistributionChannel.Store, DistributionChannels.Parse("Store"));
+        Assert.Throws<InvalidOperationException>(() => DistributionChannels.Parse("store"));
+        Assert.Throws<InvalidOperationException>(() => DistributionChannels.Parse(null));
+    }
+
+    [Fact]
     [Trait("spec", Spec + ": Ubicación de la base de datos configurable (ubicación por defecto)")]
     public void Default_on_macos_is_under_application_support()
     {
