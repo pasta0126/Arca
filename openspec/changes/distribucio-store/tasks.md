@@ -20,8 +20,8 @@
 
 ## 4. Publicación
 
-- [ ] 4.1 Política de privacidad en `docs/privacitat.md`, publicada en GitHub Pages
-- [ ] 4.2 Ficha en catalán, capturas con la demo del centro ficticio y cuestionario de edades (D6)
+- [x] 4.1 Política de privacidad en `docs/privacitat.md`, publicada en GitHub Pages
+- [x] 4.2 Ficha en catalán, capturas con un centro ficticio y cuestionario de edades (D6)
 - [ ] 4.3 Vuelo privado (*package flight*) y prueba de la actualización con dos versiones seguidas (con `registre-i-actualitzacions`, tarea 3b.6)
 - [ ] 4.4 `docs/distribucion-store.md`: cómo generar, probar, subir y publicar, y qué hacer si la certificación falla
 

@@ -38,6 +38,9 @@ El nombre de identidad, el editor (`CN=…`) y el nombre visible los asigna Part
 ### D7. La versión portable sigue igual
 El ZIP portable sigue saliendo de `build/package.sh win-x64` con el marcador `arca.portable` y la carpeta de datos junto al programa. Se ofrece en las publicaciones de GitHub como alternativa a la Store.
 
+### D8. Alcance de la primera publicación
+Decidido por el usuario el 2026-12-19: la `1.0.0` sale **sin** la demo, el asistente de primera configuración ni el aviso de versión nueva; `configuracio-inicial` y `registre-i-actualitzacions` llegan en actualizaciones posteriores. La ficha solo anuncia lo que la aplicación ya hace. La publicación queda retenida hasta pulsar *Publish now*, aunque pase la certificación. *Alternativa descartada*: esperar a tener los tres.
+
 ## Risks / Trade-offs
 
 - **La Store está bloqueada en los equipos del centro** (habitual en equipos gestionados) → versión portable como alternativa (D7); se pregunta a los conserjes.
@@ -52,4 +55,5 @@ Nada que migrar: aún no hay instalaciones de la Store. Quien use la portable y 
 
 ## Open Questions
 
+- Qué hacer con «Claus i incidències» e «Informes», que hoy solo muestran que aún no están disponibles: ocultarlas hasta que existan o publicar así.
 - Si la certificación acepta «ARCA» como nombre corto en el menú Inicio, distinto del reservado; si no, se usa el completo en los dos sitios.
